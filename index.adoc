@@ -206,6 +206,9 @@ order to avoid ambiguity.
 Type names follow `UpperCamelCase`; enumeration values use `UPPER_SNAKE_CASE`. Names defined by this specification
 are reproduced as-is in the UML class diagram (<<sec_class_diagram>>).
 
+A name denoting a Boolean states a predicate, never a noun: `is...` for a state or a quality of the subject,
+`has...` for the presence of something, and `should...` for an instruction given to the implementation.
+
 ==== Type tables
 
 Each class and enumeration defined in this document is described by a table of the form:
