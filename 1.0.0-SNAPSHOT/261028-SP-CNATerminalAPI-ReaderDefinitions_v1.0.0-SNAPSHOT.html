@@ -751,6 +751,7 @@ table.tableblock th p {
 <ul class="sectlevel3">
 <li><a href="#_naming">2.4.1. Naming</a></li>
 <li><a href="#_type_tables">2.4.2. Type tables</a></li>
+<li><a href="#_presentation_order">2.4.3. Presentation order</a></li>
 </ul>
 </li>
 <li><a href="#_references_and_resources">2.5. References and Resources</a>
@@ -1059,6 +1060,21 @@ are reproduced as-is in the UML class diagram (<a href="#sec_class_diagram">Sect
 <p>A name denoting a Boolean states a predicate, never a noun: <code>is&#8230;&#8203;</code> for a state or a quality of the subject,
 <code>has&#8230;&#8203;</code> for the presence of something, and <code>should&#8230;&#8203;</code> for an instruction given to the implementation.</p>
 </div>
+<div class="paragraph">
+<p>A predicate that answers for a capability distinguishes two questions: <code>&#8230;&#8203;Supported</code> states a capability
+that the product or the application declares, while <code>&#8230;&#8203;Available</code> states that the capability can be used in
+the present context.</p>
+</div>
+<div class="paragraph">
+<p>An accessor names what it gives, and never carries a <code>get</code> prefix: a parameterless one is a property, and a
+parameterised one is an operation whose name states what it returns. An operation that is not an accessor
+names its act.</p>
+</div>
+<div class="paragraph">
+<p>An SPI type of a public API carries no <code>Spi</code> suffix: its namespace and its name already state the role. The
+suffix is reserved for the internal and contract APIs, where it distinguishes the side one implements from
+the side one calls.</p>
+</div>
 </div>
 <div class="sect3">
 <h4 id="_type_tables"><a class="anchor" href="#_type_tables"></a><a class="link" href="#_type_tables">2.4.2. Type tables</a></h4>
@@ -1101,6 +1117,13 @@ are reproduced as-is in the UML class diagram (<a href="#sec_class_diagram">Sect
 <p>The <strong>Purpose</strong> row states, in one or two sentences, the responsibility of the type and the way an instance is
 obtained. It is meant to be scanned, not read: any content that requires structure or depth&#8201;&#8212;&#8201;rules, lists,
 notes, value tables or examples&#8201;&#8212;&#8201;is placed as prose below the table.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_presentation_order"><a class="anchor" href="#_presentation_order"></a><a class="link" href="#_presentation_order">2.4.3. Presentation order</a></h4>
+<div class="paragraph">
+<p>Within a <code>===</code> section, types are presented in the alphabetical order of their names. This specification defines
+no operation, and the members of its enumerations keep the order of the values they designate.</p>
 </div>
 </div>
 </div>

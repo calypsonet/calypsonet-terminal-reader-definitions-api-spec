@@ -17,7 +17,7 @@ versions:
         size: "1.3 MB"
       pdf:
         name: "261028-SP-CNATerminalAPI-ReaderDefinitions_v1.0.0-SNAPSHOT.pdf"
-        size: "512 kB"
+        size: "539 kB"
   - version: "1.0.0"
     status: stable
     files:
