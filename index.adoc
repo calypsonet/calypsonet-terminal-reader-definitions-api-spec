@@ -209,6 +209,18 @@ are reproduced as-is in the UML class diagram (<<sec_class_diagram>>).
 A name denoting a Boolean states a predicate, never a noun: `is...` for a state or a quality of the subject,
 `has...` for the presence of something, and `should...` for an instruction given to the implementation.
 
+A predicate that answers for a capability distinguishes two questions: `...Supported` states a capability
+that the product or the application declares, while `...Available` states that the capability can be used in
+the present context.
+
+An accessor names what it gives, and never carries a `get` prefix: a parameterless one is a property, and a
+parameterised one is an operation whose name states what it returns. An operation that is not an accessor
+names its act.
+
+An SPI type of a public API carries no `Spi` suffix: its namespace and its name already state the role. The
+suffix is reserved for the internal and contract APIs, where it distinguishes the side one implements from
+the side one calls.
+
 ==== Type tables
 
 Each class and enumeration defined in this document is described by a table of the form:
@@ -226,6 +238,11 @@ Each class and enumeration defined in this document is described by a table of t
 The *Purpose* row states, in one or two sentences, the responsibility of the type and the way an instance is
 obtained. It is meant to be scanned, not read: any content that requires structure or depth -- rules, lists,
 notes, value tables or examples -- is placed as prose below the table.
+
+==== Presentation order
+
+Within a `===` section, types are presented in the alphabetical order of their names. This specification defines
+no operation, and the members of its enumerations keep the order of the values they designate.
 
 === References and Resources
 
