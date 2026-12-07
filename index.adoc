@@ -241,8 +241,9 @@ notes, value tables or examples -- is placed as prose below the table.
 
 ==== Presentation order
 
-Within a `===` section, types are presented in the alphabetical order of their names. This specification defines
-no operation, and the members of its enumerations keep the order of the values they designate.
+Within a `===` section, types are presented in the alphabetical order of their names. Within a type, the identity
+table comes first, then the prose that extends it, then the table of values. This specification defines no
+operation, and the members of its enumerations keep the order of the values they designate.
 
 === References and Resources
 
