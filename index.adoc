@@ -97,7 +97,7 @@ include::assets/layout/_colophon.adoc[]
 [abstract]
 == Abstract
 
-This document is the official technical specification of the **{doc-name}** standardised
+This document is the official technical specification of the **{doc-name}** standardized
 by the **{organization}** (CNA).
 It defines, in a language-agnostic way (using a notation inspired by the Kotlin language), the enumerated
 types that constitute *global constants* shared between several APIs of the CNA *Terminal API* family.
@@ -159,7 +159,7 @@ file at the root of the source repository.
 
 === Purpose
 
-The {doc-name} centralises the *enumerated types* that constitute global constants shared between several CNA
+The {doc-name} centralizes the *enumerated types* that constitute global constants shared between several CNA
 Terminal APIs. By isolating these notions in a dedicated module, the family avoids:
 
 * duplicating the same enumerations across several APIs,
@@ -214,7 +214,7 @@ that the product or the application declares, while `...Available` states that t
 the present context.
 
 An accessor names what it gives, and never carries a `get` prefix: a parameterless one is a property, and a
-parameterised one is an operation whose name states what it returns. An operation that is not an accessor
+parameterized one is an operation whose name states what it returns. An operation that is not an accessor
 names its act.
 
 An SPI type of a public API carries no `Spi` suffix: its namespace and its name already state the role. The
@@ -395,7 +395,7 @@ include::uml/class-diagram.puml[Terminal Reader Definitions API class diagram]
 | Namespace  | `reader.definitions`
 | Since      | 1.0
 | Purpose
-| Identifies a card type, as observed after detection. `CardType` is used as an *output* datum: it characterises
+| Identifies a card type, as observed after detection. `CardType` is used as an *output* datum: it characterizes
   what was actually detected, combining transport-protocol level and, when applicable, product identity.
 |===
 
@@ -404,7 +404,7 @@ include::uml/class-diagram.puml[Terminal Reader Definitions API class diagram]
 | Value                                | Since | Description
 
 | `ISO_7816_3`                         | 1.0 | Contact card compliant with <<ref_iso7816,ISO/IEC 7816-3>>.
-| `ISO_14443_4`                        | 1.0 | Contactless card compliant with the <<ref_iso14443,ISO/IEC 14443-4>> transport protocol. No A/B distinction is exposed at this level: the transport layer is identical and the application behaviour does not depend on the underlying sub-layer.
+| `ISO_14443_4`                        | 1.0 | Contactless card compliant with the <<ref_iso14443,ISO/IEC 14443-4>> transport protocol. No A/B distinction is exposed at this level: the transport layer is identical and the application behavior does not depend on the underlying sub-layer.
 | `ISO_14443_3A_MIFARE_CLASSIC_1K`     | 1.0 | MIFARE Classic 1 KB product (ISO/IEC 14443-3 Type A sub-layer).
 | `ISO_14443_3A_MIFARE_CLASSIC_4K`     | 1.0 | MIFARE Classic 4 KB product (ISO/IEC 14443-3 Type A sub-layer).
 | `ISO_14443_3A_MIFARE_ULTRALIGHT`     | 1.0 | MIFARE Ultralight product (ISO/IEC 14443-3 Type A sub-layer).
@@ -418,8 +418,8 @@ include::uml/class-diagram.puml[Terminal Reader Definitions API class diagram]
 [NOTE]
 ====
 *Granularity rationale.* The dual granularity of `CardType` -- transport-protocol level for ISO/IEC 14443-4 vs
-product level for MIFARE / ST25 -- reflects the asymmetry between standardised transport (where the A/B
-sub-layer distinction does not affect application behaviour) and proprietary products (where the sub-layer is
+product level for MIFARE / ST25 -- reflects the asymmetry between standardized transport (where the A/B
+sub-layer distinction does not affect application behavior) and proprietary products (where the sub-layer is
 semantically tied to the product). This is why A/B is merged in `ISO_14443_4` but kept distinguishable in the
 product-specific values.
 ====
