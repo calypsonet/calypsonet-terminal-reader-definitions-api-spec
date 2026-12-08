@@ -863,7 +863,7 @@ programming language, under the license of their choice.</p>
 <h2 id="_abstract"><a class="anchor" href="#_abstract"></a><a class="link" href="#_abstract">1. Abstract</a></h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This document is the official technical specification of the <strong>Terminal Reader Definitions API</strong> standardised
+<p>This document is the official technical specification of the <strong>Terminal Reader Definitions API</strong> standardized
 by the <strong>Calypso Networks Association</strong> (CNA).
 It defines, in a language-agnostic way (using a notation inspired by the Kotlin language), the enumerated
 types that constitute <strong>global constants</strong> shared between several APIs of the CNA <strong>Terminal API</strong> family.</p>
@@ -966,7 +966,7 @@ file at the root of the source repository.</p>
 <div class="sect2">
 <h3 id="_purpose"><a class="anchor" href="#_purpose"></a><a class="link" href="#_purpose">2.1. Purpose</a></h3>
 <div class="paragraph">
-<p>The Terminal Reader Definitions API centralises the <strong>enumerated types</strong> that constitute global constants shared between several CNA
+<p>The Terminal Reader Definitions API centralizes the <strong>enumerated types</strong> that constitute global constants shared between several CNA
 Terminal APIs. By isolating these notions in a dedicated module, the family avoids:</p>
 </div>
 <div class="ulist">
@@ -1067,7 +1067,7 @@ the present context.</p>
 </div>
 <div class="paragraph">
 <p>An accessor names what it gives, and never carries a <code>get</code> prefix: a parameterless one is a property, and a
-parameterised one is an operation whose name states what it returns. An operation that is not an accessor
+parameterized one is an operation whose name states what it returns. An operation that is not an accessor
 names its act.</p>
 </div>
 <div class="paragraph">
@@ -1440,7 +1440,7 @@ specification.</p>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-middle"><p class="tableblock">Purpose</p></th>
-<td class="tableblock halign-left valign-middle"><p class="tableblock">Identifies a card type, as observed after detection. <code>CardType</code> is used as an <strong>output</strong> datum: it characterises
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Identifies a card type, as observed after detection. <code>CardType</code> is used as an <strong>output</strong> datum: it characterizes
   what was actually detected, combining transport-protocol level and, when applicable, product identity.</p></td>
 </tr>
 </tbody>
@@ -1467,7 +1467,7 @@ specification.</p>
 <tr>
 <td class="tableblock halign-center valign-middle"><p class="tableblock"><code>ISO_14443_4</code></p></td>
 <td class="tableblock halign-center valign-middle"><p class="tableblock">1.0</p></td>
-<td class="tableblock halign-left valign-middle"><p class="tableblock">Contactless card compliant with the <a href="#ref_iso14443">ISO/IEC 14443-4</a> transport protocol. No A/B distinction is exposed at this level: the transport layer is identical and the application behaviour does not depend on the underlying sub-layer.</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Contactless card compliant with the <a href="#ref_iso14443">ISO/IEC 14443-4</a> transport protocol. No A/B distinction is exposed at this level: the transport layer is identical and the application behavior does not depend on the underlying sub-layer.</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-center valign-middle"><p class="tableblock"><code>ISO_14443_3A_MIFARE_CLASSIC_1K</code></p></td>
@@ -1520,8 +1520,8 @@ specification.</p>
 <td class="content">
 <div class="paragraph">
 <p><strong>Granularity rationale.</strong> The dual granularity of <code>CardType</code>&#8201;&#8212;&#8201;transport-protocol level for ISO/IEC 14443-4 vs
-product level for MIFARE / ST25&#8201;&#8212;&#8201;reflects the asymmetry between standardised transport (where the A/B
-sub-layer distinction does not affect application behaviour) and proprietary products (where the sub-layer is
+product level for MIFARE / ST25&#8201;&#8212;&#8201;reflects the asymmetry between standardized transport (where the A/B
+sub-layer distinction does not affect application behavior) and proprietary products (where the sub-layer is
 semantically tied to the product). This is why A/B is merged in <code>ISO_14443_4</code> but kept distinguishable in the
 product-specific values.</p>
 </div>
