@@ -1053,8 +1053,8 @@ order to avoid ambiguity.</p>
 <div class="sect3">
 <h4 id="_naming"><a class="anchor" href="#_naming"></a><a class="link" href="#_naming">2.4.1. Naming</a></h4>
 <div class="paragraph">
-<p>Type names follow <code>UpperCamelCase</code>; enumeration values use <code>UPPER_SNAKE_CASE</code>. Names defined by this specification
-are reproduced as-is in the UML class diagram (<a href="#sec_class_diagram">Section 4.3</a>).</p>
+<p>Type names follow <code>UpperCamelCase</code>; enumeration values use <code>UPPER_SNAKE_CASE</code>. Names defined by this
+specification are reproduced as-is in the UML class diagram (<a href="#sec_class_diagram">Section 4.3</a>).</p>
 </div>
 <div class="paragraph">
 <p>A name denoting a Boolean states a predicate, never a noun: <code>is&#8230;&#8203;</code> for a state or a quality of the subject,
@@ -1079,7 +1079,7 @@ the side one calls.</p>
 <div class="sect3">
 <h4 id="_type_tables"><a class="anchor" href="#_type_tables"></a><a class="link" href="#_type_tables">2.4.2. Type tables</a></h4>
 <div class="paragraph">
-<p>Each class and enumeration defined in this document is described by a table of the form:</p>
+<p>Each interface, class, enumeration and error defined in this document is described by a table of the form:</p>
 </div>
 <table class="tableblock frame-all grid-rows stretch">
 <colgroup>
@@ -1093,11 +1093,19 @@ the side one calls.</p>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-middle"><p class="tableblock">Kind</p></th>
-<td class="tableblock halign-left valign-middle"><p class="tableblock">The category of the type (class, enumeration, etc.).</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The category of the type (interface, class, enumeration, error, etc.).</p></td>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-middle"><p class="tableblock">Namespace</p></th>
 <td class="tableblock halign-left valign-middle"><p class="tableblock">The namespace in which the type is defined.</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-middle"><p class="tableblock">Extends</p></th>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The type extended by this type, when applicable.</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-middle"><p class="tableblock">Implements</p></th>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The interface implemented by this type, when applicable.</p></td>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-middle"><p class="tableblock">Since</p></th>
@@ -1122,9 +1130,9 @@ notes, value tables or examples&#8201;&#8212;&#8201;is placed as prose below the
 <div class="sect3">
 <h4 id="_presentation_order"><a class="anchor" href="#_presentation_order"></a><a class="link" href="#_presentation_order">2.4.3. Presentation order</a></h4>
 <div class="paragraph">
-<p>Within a <code>===</code> section, types are presented in the alphabetical order of their names. Within a type, the identity
-table comes first, then the prose that extends it, then the table of values. This specification defines no
-operation, and the members of its enumerations keep the order of the values they designate.</p>
+<p>Within a <code>===</code> section, types are presented in the alphabetical order of their names. Within a type, the
+identity table comes first, then the prose that extends it, then the table of values. This specification
+defines no operation, and the members of its enumerations keep the order of the values they designate.</p>
 </div>
 </div>
 </div>
@@ -1133,7 +1141,8 @@ operation, and the members of its enumerations keep the order of the values they
 <div class="sect3">
 <h4 id="_calypso_references"><a class="anchor" href="#_calypso_references"></a><a class="link" href="#_calypso_references">2.5.1. Calypso References</a></h4>
 <div class="paragraph">
-<p>This specification defines the shared vocabulary of the CNA Terminal API; it does not normatively reference any other CNA Terminal API document.</p>
+<p>This specification defines the shared vocabulary of the CNA Terminal API; it does not normatively reference
+any other CNA Terminal API document.</p>
 </div>
 </div>
 <div class="sect3">
