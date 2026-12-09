@@ -203,8 +203,8 @@ order to avoid ambiguity.
 
 ==== Naming
 
-Type names follow `UpperCamelCase`; enumeration values use `UPPER_SNAKE_CASE`. Names defined by this specification
-are reproduced as-is in the UML class diagram (<<sec_class_diagram>>).
+Type names follow `UpperCamelCase`; enumeration values use `UPPER_SNAKE_CASE`. Names defined by this
+specification are reproduced as-is in the UML class diagram (<<sec_class_diagram>>).
 
 A name denoting a Boolean states a predicate, never a noun: `is...` for a state or a quality of the subject,
 `has...` for the presence of something, and `should...` for an instruction given to the implementation.
@@ -223,13 +223,15 @@ the side one calls.
 
 ==== Type tables
 
-Each class and enumeration defined in this document is described by a table of the form:
+Each interface, class, enumeration and error defined in this document is described by a table of the form:
 
 [cols="^.^1h,.^5", grid=rows, frame=all]
 |===
 | Name       | The type's normalized name.
-| Kind       | The category of the type (class, enumeration, etc.).
+| Kind       | The category of the type (interface, class, enumeration, error, etc.).
 | Namespace  | The namespace in which the type is defined.
+| Extends    | The type extended by this type, when applicable.
+| Implements | The interface implemented by this type, when applicable.
 | Since      | The version of the API in which the type was introduced.
 | Purpose    | A normative description of the type's responsibility.
 | See also   | Cross-references to related operations or types, each a hyperlink to the corresponding table. Present only when applicable.
@@ -241,15 +243,16 @@ notes, value tables or examples -- is placed as prose below the table.
 
 ==== Presentation order
 
-Within a `===` section, types are presented in the alphabetical order of their names. Within a type, the identity
-table comes first, then the prose that extends it, then the table of values. This specification defines no
-operation, and the members of its enumerations keep the order of the values they designate.
+Within a `===` section, types are presented in the alphabetical order of their names. Within a type, the
+identity table comes first, then the prose that extends it, then the table of values. This specification
+defines no operation, and the members of its enumerations keep the order of the values they designate.
 
 === References and Resources
 
 ==== Calypso References
 
-This specification defines the shared vocabulary of the CNA Terminal API; it does not normatively reference any other CNA Terminal API document.
+This specification defines the shared vocabulary of the CNA Terminal API; it does not normatively reference
+any other CNA Terminal API document.
 
 ==== Normative References
 
