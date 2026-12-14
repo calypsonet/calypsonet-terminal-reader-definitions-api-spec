@@ -750,8 +750,9 @@ table.tableblock th p {
 <li><a href="#_document_conventions">2.4. Document Conventions</a>
 <ul class="sectlevel3">
 <li><a href="#_naming">2.4.1. Naming</a></li>
-<li><a href="#_type_tables">2.4.2. Type tables</a></li>
-<li><a href="#_presentation_order">2.4.3. Presentation order</a></li>
+<li><a href="#_data_types">2.4.2. Data types</a></li>
+<li><a href="#_type_tables">2.4.3. Type tables</a></li>
+<li><a href="#_presentation_order">2.4.4. Presentation order</a></li>
 </ul>
 </li>
 <li><a href="#_references_and_resources">2.5. References and Resources</a>
@@ -1039,6 +1040,10 @@ specification,</p>
 </ol>
 </div>
 <div class="paragraph">
+<p>Every part of this document is normative except its annexes and the sections it explicitly marks as
+<em>informative</em>: those explain, illustrate or record a position, and carry no conformance requirement.</p>
+</div>
+<div class="paragraph">
 <p>Throughout this specification, the key words <strong>MUST</strong>, <strong>MUST NOT</strong>, <strong>SHOULD</strong>, <strong>SHOULD NOT</strong>, <strong>RECOMMENDED</strong>,
 <strong>MAY</strong> and <strong>OPTIONAL</strong> are to be interpreted as described in <a href="#ref_rfc2119">RFC 2119</a> and <a href="#ref_rfc8174">RFC 8174</a> when, and only when,
 they appear in all capitals.</p>
@@ -1077,7 +1082,42 @@ the side one calls.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_type_tables"><a class="anchor" href="#_type_tables"></a><a class="link" href="#_type_tables">2.4.2. Type tables</a></h4>
+<h4 id="_data_types"><a class="anchor" href="#_data_types"></a><a class="link" href="#_data_types">2.4.2. Data types</a></h4>
+<div class="paragraph">
+<p>The following type name, whose notation is inspired by the Kotlin language, is used in this document and is
+mapped, in each binding, to the closest equivalent native type. Implementations MUST preserve the semantic
+intent rather than the syntactic form.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 14.2857%;">
+<col style="width: 42.8571%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-center valign-middle">Type</th>
+<th class="tableblock halign-left valign-middle">Description</th>
+<th class="tableblock halign-left valign-middle">Typical bindings</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-middle"><p class="tableblock"><code>String</code></p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">Sequence of characters, UTF-8 encoded by default.</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock"><code>String</code>, <code>string</code>, <code>str</code>.</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>This table is exhaustive. A type position&#8201;&#8212;&#8201;the <strong>Type</strong> column of a constants table; this specification
+defines neither property nor operation&#8201;&#8212;&#8201;holds the name above, or the name of a type defined by this
+document, or the name of a type defined by another specification, designated as stated in <strong>Type tables</strong>. No
+other notation appears in a type position.</p>
+</div>
+</div>
+<div class="sect3">
+<h4 id="_type_tables"><a class="anchor" href="#_type_tables"></a><a class="link" href="#_type_tables">2.4.3. Type tables</a></h4>
 <div class="paragraph">
 <p>Each interface, class, enumeration and error defined in this document is described by a table of the form:</p>
 </div>
@@ -1101,11 +1141,15 @@ the side one calls.</p>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-middle"><p class="tableblock">Extends</p></th>
-<td class="tableblock halign-left valign-middle"><p class="tableblock">The type extended by this type, when applicable.</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The type extended by this type, when applicable, designated as stated below.</p></td>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-middle"><p class="tableblock">Implements</p></th>
-<td class="tableblock halign-left valign-middle"><p class="tableblock">The interface implemented by this type, when applicable.</p></td>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The interface implemented by this type, when applicable, designated as stated below.</p></td>
+</tr>
+<tr>
+<th class="tableblock halign-center valign-middle"><p class="tableblock">Errors</p></th>
+<td class="tableblock halign-left valign-middle"><p class="tableblock">The errors defined by this document that the operations the type inherits may raise, when applicable. The row states what the type adds to the rows of its supertypes; the union along the inheritance chain, together with the errors the inherited operations declare in the specification defining them, is exhaustive. The operations this document defines itself declare their own in their <strong>Errors</strong> row.</p></td>
 </tr>
 <tr>
 <th class="tableblock halign-center valign-middle"><p class="tableblock">Since</p></th>
@@ -1122,13 +1166,24 @@ the side one calls.</p>
 </tbody>
 </table>
 <div class="paragraph">
+<p>A type is identified, across the CNA Terminal APIs, by its namespace and its name taken together: the name
+alone is not unique, two specifications being free to define the same name in their own namespaces. The
+anchor of a type table is derived from the name alone, and is therefore unique within this document only.</p>
+</div>
+<div class="paragraph">
+<p>The <strong>Extends</strong> and <strong>Implements</strong> rows designate a type defined by this document by a cross-reference to its
+table, and a type defined by another specification by its namespace-qualified name, in code style, followed
+by the reference of that specification in parentheses. Everywhere else&#8201;&#8212;&#8201;in a type position, and in prose&#8201;&#8212;&#8201;a type of another specification is named by its own name followed by that same reference, the two together
+identifying it without ambiguity, a name being unique within the specification that defines it.</p>
+</div>
+<div class="paragraph">
 <p>The <strong>Purpose</strong> row states, in one or two sentences, the responsibility of the type and the way an instance is
 obtained. It is meant to be scanned, not read: any content that requires structure or depth&#8201;&#8212;&#8201;rules, lists,
 notes, value tables or examples&#8201;&#8212;&#8201;is placed as prose below the table.</p>
 </div>
 </div>
 <div class="sect3">
-<h4 id="_presentation_order"><a class="anchor" href="#_presentation_order"></a><a class="link" href="#_presentation_order">2.4.3. Presentation order</a></h4>
+<h4 id="_presentation_order"><a class="anchor" href="#_presentation_order"></a><a class="link" href="#_presentation_order">2.4.4. Presentation order</a></h4>
 <div class="paragraph">
 <p>Within a <code>===</code> section, types are presented in the alphabetical order of their names. Within a type, the
 identity table comes first, then the prose that extends it, then the table of values. This specification
