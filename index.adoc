@@ -192,6 +192,9 @@ A software product conforms to this specification if and only if:
   specification,
 . it preserves the structural relationships described in <<sec_architecture>>.
 
+Every part of this document is normative except its annexes and the sections it explicitly marks as
+_informative_: those explain, illustrate or record a position, and carry no conformance requirement.
+
 Throughout this specification, the key words **MUST**, **MUST NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**,
 **MAY** and **OPTIONAL** are to be interpreted as described in <<ref_rfc2119,RFC 2119>> and <<ref_rfc8174,RFC 8174>> when, and only when,
 they appear in all capitals.
@@ -221,6 +224,23 @@ An SPI type of a public API carries no `Spi` suffix: its namespace and its name 
 suffix is reserved for the internal and contract APIs, where it distinguishes the side one implements from
 the side one calls.
 
+==== Data types
+
+The following type name, whose notation is inspired by the Kotlin language, is used in this document and is
+mapped, in each binding, to the closest equivalent native type. Implementations MUST preserve the semantic
+intent rather than the syntactic form.
+
+[cols="^.^1,.^3,.^3", options="header"]
+|===
+| Type        | Description                                                                         | Typical bindings
+| `String`    | Sequence of characters, UTF-8 encoded by default.                                   | `String`, `string`, `str`.
+|===
+
+This table is exhaustive. A type position -- the *Type* column of a constants table; this specification
+defines neither property nor operation -- holds the name above, or the name of a type defined by this
+document, or the name of a type defined by another specification, designated as stated in *Type tables*. No
+other notation appears in a type position.
+
 ==== Type tables
 
 Each interface, class, enumeration and error defined in this document is described by a table of the form:
@@ -230,12 +250,23 @@ Each interface, class, enumeration and error defined in this document is describ
 | Name       | The type's normalized name.
 | Kind       | The category of the type (interface, class, enumeration, error, etc.).
 | Namespace  | The namespace in which the type is defined.
-| Extends    | The type extended by this type, when applicable.
-| Implements | The interface implemented by this type, when applicable.
+| Extends    | The type extended by this type, when applicable, designated as stated below.
+| Implements | The interface implemented by this type, when applicable, designated as stated below.
+| Errors     | The errors defined by this document that the operations the type inherits may raise, when applicable. The row states what the type adds to the rows of its supertypes; the union along the inheritance chain, together with the errors the inherited operations declare in the specification defining them, is exhaustive. The operations this document defines itself declare their own in their *Errors* row.
 | Since      | The version of the API in which the type was introduced.
 | Purpose    | A normative description of the type's responsibility.
 | See also   | Cross-references to related operations or types, each a hyperlink to the corresponding table. Present only when applicable.
 |===
+
+A type is identified, across the CNA Terminal APIs, by its namespace and its name taken together: the name
+alone is not unique, two specifications being free to define the same name in their own namespaces. The
+anchor of a type table is derived from the name alone, and is therefore unique within this document only.
+
+The *Extends* and *Implements* rows designate a type defined by this document by a cross-reference to its
+table, and a type defined by another specification by its namespace-qualified name, in code style, followed
+by the reference of that specification in parentheses. Everywhere else -- in a type position, and in prose --
+a type of another specification is named by its own name followed by that same reference, the two together
+identifying it without ambiguity, a name being unique within the specification that defines it.
 
 The *Purpose* row states, in one or two sentences, the responsibility of the type and the way an instance is
 obtained. It is meant to be scanned, not read: any content that requires structure or depth -- rules, lists,
